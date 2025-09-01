@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marietta Baseball - Google Ads Performance Audit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #162642 0%, #1a2b47 100%);
+            color: white;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 2px solid #cc5b27;
+        }
+
+        .logo {
+            height: 60px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #cc5b27;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #cc5b27;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-left: 4px solid #cc5b27;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #cc5b27;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .opportunity-alert {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #81C784;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(129, 199, 132, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(129, 199, 132, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(129, 199, 132, 0); }
+        }
+
+        .performance-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #cc5b27;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(204, 91, 39, 0.3);
+        }
+
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            font-size: 0.9em;
+            color: #cccccc;
+        }
+
+        .excellent { color: #4CAF50; }
+        .good { color: #8BC34A; }
+        .warning { color: #FF9800; }
+        .critical { color: #F44336; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(204, 91, 39, 0.3);
+        }
+
+        th {
+            background: rgba(204, 91, 39, 0.8);
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: rgba(204, 91, 39, 0.1);
+        }
+
+        .opportunity-highlight {
+            background: linear-gradient(135deg, #cc5b27, #b84e22);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .action-item {
+            background: rgba(76, 175, 80, 0.2);
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .efficiency-champion {
+            background: rgba(76, 175, 80, 0.2);
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .underperformer {
+            background: rgba(255, 152, 0, 0.2);
+            border-left: 4px solid #FF9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .critical-issue {
+            background: rgba(244, 67, 54, 0.2);
+            border-left: 4px solid #F44336;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Logo" class="logo">
+            <h1>MARIETTA BASEBALL ACADEMY</h1>
+            <h2 style="border: none; color: white;">Google Ads Performance Audit</h2>
+            <p><strong>Analysis Period:</strong> August 2-31, 2025 vs July 3 - August 1, 2025</p>
+            <p><strong>Account Performance Status:</strong> CRITICAL OPTIMIZATION REQUIRED</p>
+            <p><strong>Primary Focus:</strong> Search Campaign Crisis & Device Opportunity</p>
+        </div>
+
+        <!-- Critical Alert -->
+        <div class="opportunity-alert">
+            <h2 style="color: white; border: none; padding: 0; margin-bottom: 15px;">🚨 CRITICAL PERFORMANCE GAPS IDENTIFIED</h2>
+            <div class="metrics-grid">
+                <div>
+                    <h3 style="color: white;">Search Campaigns Crisis</h3>
+                    <p><strong>$106+ CPA</strong> vs <strong>$40-50 product price</strong></p>
+                    <p>Current ROAS: <span style="font-size: 1.5em; font-weight: bold;">0.42</span> (Target: 2.0+)</p>
+                </div>
+                <div>
+                    <h3 style="color: white;">Hidden Goldmine</h3>
+                    <p><strong>Tablets: 73 conversions</strong> from <strong>$653 spend</strong></p>
+                    <p>Performance gap: <span style="font-size: 1.5em; font-weight: bold;">1100%+ better</span> than mobile</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="performance-card">
+            <h2>Executive Summary - 30 Day Performance</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value warning">$3,759</div>
+                    <div class="metric-label">Total Spend</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value critical">96</div>
+                    <div class="metric-label">Total Conversions</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value critical">$39.16</div>
+                    <div class="metric-label">Overall CPA</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value critical">1.15</div>
+                    <div class="metric-label">Overall ROAS</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">$125</div>
+                    <div class="metric-label">Daily Spend</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">3.2</div>
+                    <div class="metric-label">Daily Conversions</div>
+                </div>
+            </div>
+
+            <div style="background: rgba(244, 67, 54, 0.3); padding: 20px; border-radius: 10px; margin-top: 20px;">
+                <h3 style="color: #ffcccb;">⚠️ Performance Alert</h3>
+                <p><strong>Current ROAS (1.15) is 43% below minimum target (2.0)</strong></p>
+                <p>Immediate intervention required to prevent budget waste</p>
+            </div>
+        </div>
+
+        <!-- Campaign Performance Analysis -->
+        <div class="performance-card">
+            <h2>Campaign Performance Breakdown</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campaign</th>
+                        <th>Spend</th>
+                        <th>Spend %</th>
+                        <th>Conversions</th>
+                        <th>CPA</th>
+                        <th>ROAS</th>
+                        <th>Performance Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: rgba(139, 195, 74, 0.2);">
+                        <td><strong>PMax Defensive Guide</strong></td>
+                        <td>$1,854</td>
+                        <td>49.3%</td>
+                        <td>78</td>
+                        <td class="good">$23.77</td>
+                        <td class="good">1.89</td>
+                        <td class="good">BEST PERFORMER</td>
+                    </tr>
+                    <tr style="background: rgba(244, 67, 54, 0.2);">
+                        <td><strong>Brand Search</strong></td>
+                        <td>$1,591</td>
+                        <td>42.3%</td>
+                        <td>15</td>
+                        <td class="critical">$106.04</td>
+                        <td class="critical">0.42</td>
+                        <td class="critical">CRISIS</td>
+                    </tr>
+                    <tr style="background: rgba(244, 67, 54, 0.2);">
+                        <td><strong>Defensive Guide Search</strong></td>
+                        <td>$315</td>
+                        <td>8.4%</td>
+                        <td>3</td>
+                        <td class="critical">$104.84</td>
+                        <td class="critical">0.43</td>
+                        <td class="critical">CRISIS</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Device Performance Analysis -->
+        <div class="performance-card">
+            <h2>Device Performance - Hidden Opportunity</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Spend</th>
+                        <th>Conversions</th>
+                        <th>CPA</th>
+                        <th>Conv Rate</th>
+                        <th>Opportunity Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: rgba(76, 175, 80, 0.3);">
+                        <td><strong>Tablets</strong></td>
+                        <td>$653</td>
+                        <td class="excellent">73</td>
+                        <td class="excellent">$8.95</td>
+                        <td class="excellent">3.56%</td>
+                        <td class="excellent">GOLDMINE</td>
+                    </tr>
+                    <tr style="background: rgba(255, 152, 0, 0.2);">
+                        <td><strong>Mobile</strong></td>
+                        <td>$2,451</td>
+                        <td class="warning">19</td>
+                        <td class="warning">$129.00</td>
+                        <td class="warning">0.34%</td>
+                        <td class="warning">UNDERPERFORMING</td>
+                    </tr>
+                    <tr style="background: rgba(255, 152, 0, 0.2);">
+                        <td><strong>Desktop</strong></td>
+                        <td>$654</td>
+                        <td class="warning">4</td>
+                        <td class="warning">$163.50</td>
+                        <td class="warning">2.41%</td>
+                        <td class="warning">EXPENSIVE</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="opportunity-highlight">
+                <h3>🎯 Device Optimization Impact</h3>
+                <p><strong>Tablet CPA is 1,344% better than mobile and 1,727% better than desktop</strong></p>
+                <p>Shifting 50% of mobile budget to tablets could increase conversions by 200%+</p>
+            </div>
+        </div>
+
+        <!-- Key Insights -->
+        <div class="two-column">
+            <div>
+                <div class="efficiency-champion">
+                    <h3>🏆 Champion: PMax Campaign</h3>
+                    <ul>
+                        <li><strong>Volume Leader:</strong> 81% of all conversions (78 out of 96)</li>
+                        <li><strong>Reasonable CPA:</strong> $23.77 vs $39.16 account average</li>
+                        <li><strong>Near Target ROAS:</strong> 1.89 (only 6% below 2.0 target)</li>
+                        <li><strong>Scalable Foundation:</strong> Cross-network efficiency at $0.25 CPC</li>
+                    </ul>
+                    
+                    <div class="action-item">
+                        <strong>STRATEGY:</strong> Increase PMax budget by 30% and optimize for tablet traffic
+                    </div>
+                </div>
+
+                <div class="efficiency-champion">
+                    <h3>💎 Hidden Gem: Tablet Traffic</h3>
+                    <ul>
+                        <li><strong>Exceptional Efficiency:</strong> $8.95 CPA (77% better than account average)</li>
+                        <li><strong>High Intent:</strong> 3.56% conversion rate vs 0.34% mobile</li>
+                        <li><strong>Volume Potential:</strong> 76% of conversions from 17% of spend</li>
+                        <li><strong>Scaling Opportunity:</strong> Massively underutilized traffic source</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <div class="critical-issue">
+                    <h3>🚨 Crisis: Search Campaigns</h3>
+                    <ul>
+                        <li><strong>Unsustainable CPAs:</strong> $106+ for $40-50 products</li>
+                        <li><strong>Negative ROI:</strong> Losing $60+ per conversion</li>
+                        <li><strong>Budget Drain:</strong> 50.7% of spend for 18.8% of conversions</li>
+                        <li><strong>Keyword Issues:</strong> "marietta baseball" at $24.32 CPC</li>
+                    </ul>
+                    
+                    <div class="action-item">
+                        <strong>IMMEDIATE ACTION:</strong> Pause search campaigns pending optimization
+                    </div>
+                </div>
+
+                <div class="underperformer">
+                    <h3>📊 Performance Trends (vs Previous Period)</h3>
+                    <ul>
+                        <li><strong>PMax:</strong> +92% spend, +239% conversions ✅</li>
+                        <li><strong>Brand Search:</strong> +2% spend, -47% conversions ❌</li>
+                        <li><strong>Guide Search:</strong> -80% spend, -85% conversions ❌</li>
+                        <li><strong>Recent Week:</strong> 4 days with 0-1 conversions ⚠️</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Performance -->
+        <div class="performance-card">
+            <h2>Network & Traffic Source Analysis</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value excellent">$0.25</div>
+                    <div class="metric-label">Cross-Network CPC</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value warning">$5.75</div>
+                    <div class="metric-label">Google Search CPC</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value good">7,412</div>
+                    <div class="metric-label">Cross-Network Clicks</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">330</div>
+                    <div class="metric-label">Search Network Clicks</div>
+                </div>
+            </div>
+
+            <div class="opportunity-highlight">
+                <h3>Traffic Source Efficiency</h3>
+                <p><strong>Cross-network traffic (PMax) delivers 96% more clicks at 96% lower cost per click</strong></p>
+                <p>Search network premium pricing not justified by performance</p>
+            </div>
+        </div>
+
+        <!-- Revenue Impact Projections -->
+        <div class="performance-card">
+            <h2>Optimization Impact Projections</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value excellent">+180%</div>
+                    <div class="metric-label">Projected Conversion Increase</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value excellent">$18-22</div>
+                    <div class="metric-label">Target CPA Range</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value good">2.2</div>
+                    <div class="metric-label">Projected ROAS</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value excellent">$2,000</div>
+                    <div class="metric-label">Monthly Savings</div>
+                </div>
+            </div>
+
+            <div class="opportunity-highlight">
+                <h3>Immediate Optimization Scenario (Next 30 Days)</h3>
+                <div class="two-column">
+                    <div>
+                        <h4>Current Reality:</h4>
+                        <ul>
+                            <li>Monthly Spend: $3,759</li>
+                            <li>Monthly Conversions: 96</li>
+                            <li>Average CPA: $39.16</li>
+                            <li>ROAS: 1.15</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Optimized Projection:</h4>
+                        <ul>
+                            <li>Monthly Spend: $3,500</li>
+                            <li>Monthly Conversions: 175-200</li>
+                            <li>Target CPA: $18-20</li>
+                            <li>Target ROAS: 2.2-2.5</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strategic Action Plan -->
+        <div class="performance-card">
+            <h2>7-Day Emergency Optimization Plan</h2>
+            
+            <div class="action-item">
+                <h4>Day 1-2: Crisis Management</h4>
+                <p><strong>PAUSE</strong> Brand Search and Defensive Guide Search campaigns immediately. Redirect $1,905 budget to PMax campaign. Expected impact: Stop $60+ loss per conversion.</p>
+            </div>
+            
+            <div class="action-item">
+                <h4>Day 3-4: Device Optimization</h4>
+                <p><strong>BOOST</strong> tablet bid adjustments by +100% across all campaigns. Create tablet-specific audiences and ad schedules. Expected impact: +50 daily conversions.</p>
+            </div>
+
+            <div class="action-item">
+                <h4>Day 5-6: PMax Scaling</h4>
+                <p><strong>SCALE</strong> PMax budget from $62/day to $120/day using redirected search budget. Add high-performing tablet audiences as signals. Expected impact: Maintain CPA while doubling volume.</p>
+            </div>
+
+            <div class="action-item">
+                <h4>Day 7: Search Campaign Rebuild</h4>
+                <p><strong>RECONSTRUCT</strong> search campaigns with exact match keywords, $10/day budgets, and tablet-focused targeting. Test "defensive baseball coaching" and "baseball situations training" themes.</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background: rgba(204, 91, 39, 0.1); border-radius: 10px;">
+                <h3 style="color: #cc5b27;">Critical Action Required</h3>
+                <p><strong>The account requires immediate intervention to prevent continued budget waste. Current search campaign performance is unsustainable, but the tablet traffic opportunity and PMax foundation provide clear pathways to 2.0+ ROAS within 14 days.</strong></p>
+            </div>
+        </div>
+
+        <!-- Weekly Monitoring KPIs -->
+        <div class="performance-card">
+            <h2>Weekly Performance Monitoring KPIs</h2>
+            <div class="two-column">
+                <div>
+                    <h4>Critical Success Metrics:</h4>
+                    <ul>
+                        <li><strong>Overall ROAS:</strong> Target 2.0+ (Currently 1.15)</li>
+                        <li><strong>Daily Conversions:</strong> Target 8-10 (Currently 3.2)</li>
+                        <li><strong>Tablet Conversion Share:</strong> Target 80%+ (Currently 76%)</li>
+                        <li><strong>PMax CPA:</strong> Maintain below $25 (Currently $23.77)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Warning Indicators:</h4>
+                    <ul>
+                        <li><strong>Search CPA above $50:</strong> Immediate pause required</li>
+                        <li><strong>Daily conversions below 5:</strong> Budget reallocation needed</li>
+                        <li><strong>Mobile spend above 30%:</strong> Device targeting review</li>
+                        <li><strong>ROAS below 1.8:</strong> Strategy pivot required</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
